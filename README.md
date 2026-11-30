@@ -30,7 +30,9 @@ Thin-film pressure sensors (FSRs) are low-cost, flexible, and suitable for postu
 1. **Readout noise across multiple FSR channels**: a single `analogRead()` can fluctuate noticeably, and direct threshold comparisons easily cause false triggers.
 2. **Frame parsing for pressure-pad serial data**: the M1616L outputs a continuous byte stream through its acquisition module. Stable frame synchronization and baseline calibration are required; otherwise, “object present or not” decisions are unreliable.
 
-This project addresses both problems in one repository: the firmware handles **stable acquisition and status output**, while the Python scripts handle **frame parsing and semantic decisions**. If you are building an ESP32-based FSR prototype, you can reuse the acquisition and detection logic here directly.
+This project started from a personal motivation: as a student, long hours of sitting led to recurring back and neck discomfort, which made me want to explore whether a low-cost pressure-sensing setup could provide useful posture feedback. The repository therefore focuses on the practical parts that are easy to get wrong—stable multi-channel acquisition, frame parsing, baseline calibration, and simple detection logic—so that others building similar prototypes can reuse the acquisition and detection code directly.
+
+> This is an educational and prototyping project. It is **not a medical device** and is not intended to diagnose, treat, or prevent any disease. If you have persistent back or neck problems, consult a qualified healthcare professional.
 
 
 ## Features

@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35615927/README.md)
+[README.md](https://github.com/user-attachments/files/35616719/README.md)
 # FSR.test — ESP32 Thin-Film Pressure Sensor Test and M1616L Pressure Pad Data Acquisition
 
 ![Platform](https://img.shields.io/badge/platform-ESP32-blue)
@@ -53,15 +53,15 @@ This project addresses both problems in one repository: the firmware handles **s
 
 ## Hardware
 
-The table below lists the specific hardware used in this project. Exact product links are included for reference; equivalent components should also work, provided the electrical and interface specifications match.
+The table below lists the specific hardware used in this project. Product links point to the exact listings used; equivalent components should also work, provided the electrical and interface specifications match.
 
 ### Bill of Materials
 
 | Component | Specific Part / Listing | Notes |
 |---|---|---|
-| MCU board | **TYPEC-USB-32E 主板 + 扩展板** (“已焊 + USB 线”) | Based on the ESP-WROOM-32E module with a Type-C connector and an expansion board. |
-| Force sensors (×3) | **“兼容乐高孔 配3P线” FSR** | 3-pin interface; LEGO-compatible mounting holes. |
-| Pressure pad (optional) | **M1616L 16×16 阵列式薄膜压力传感器** | 256 sensing points; comes with a separate acquisition module. |
+| MCU board | [TYPEC-USB-32E 主板 + 扩展板](https://item.taobao.com/item.htm?id=672885629326)（“已焊 + USB 线”） | Based on the ESP-WROOM-32E module with a Type-C connector and an expansion board. |
+| Force sensors (×3) | [兼容乐高孔 配3P线 FSR](https://item.taobao.com/item.htm?id=593296623057) | 3-pin interface; LEGO-compatible mounting holes. |
+| Pressure pad (optional) | [M1616L 16×16 阵列式薄膜压力传感器](https://item.taobao.com/item.htm?id=904607310427) | 256 sensing points; comes with a separate acquisition module. |
 
 ### FSR Wiring
 
@@ -77,7 +77,7 @@ The expansion board exposes a dedicated **1.25 mm 4-pin connector** that breaks 
 
 ### M1616L Pressure Pad
 
-The M1616L is a **16 × 16 (256-point) piezoresistive flexible membrane pressure sensor**. It operates at **3.3V–5V** with a response time under **20 ms**. In this project, the pad is connected through its **acquisition module**, which outputs a serial data stream. The Python scripts communicate with this module over **115200 8N1** and parse fixed 516-byte frames beginning with the header `AA AB AC`.
+The [M1616L](https://item.taobao.com/item.htm?id=904607310427) is a **16 × 16 (256-point) piezoresistive flexible membrane pressure sensor**. It operates at **3.3V–5V** with a response time under **20 ms**. In this project, the pad is connected through its **acquisition module**, which outputs a serial data stream. The Python scripts communicate with this module over **115200 8N1** and parse fixed 516-byte frames beginning with the header `AA AB AC`.
 
 > The acquisition module may enumerate as a USB CDC or TTL-to-USB serial device. The scripts only require a valid serial port and the correct baud rate; the underlying USB chip (e.g., CP210x, CH340) must have its driver installed on the host.
 

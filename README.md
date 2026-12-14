@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35616719/README.md)
 # FSR.test — ESP32 Thin-Film Pressure Sensor Test and M1616L Pressure Pad Data Acquisition
 
 ![Platform](https://img.shields.io/badge/platform-ESP32-blue)
@@ -61,9 +60,9 @@ The table below lists the specific hardware used in this project. Product links 
 
 | Component | Specific Part / Listing | Notes |
 |---|---|---|
-| MCU board | [TYPEC-USB-32E 主板 + 扩展板](https://item.taobao.com/item.htm?id=672885629326)（“已焊 + USB 线”） | Based on the ESP-WROOM-32E module with a Type-C connector and an expansion board. |
-| Force sensors (×3) | [兼容乐高孔 配3P线 FSR](https://item.taobao.com/item.htm?id=593296623057) | 3-pin interface; LEGO-compatible mounting holes. |
-| Pressure pad (optional) | [M1616L 16×16 阵列式薄膜压力传感器](https://item.taobao.com/item.htm?id=904607310427) | 256 sensing points; comes with a separate acquisition module. |
+| MCU board | [TYPEC-USB-32E mainboard + expansion board](https://item.taobao.com/item.htm?id=672885629326) ("pre-soldered + USB cable") | Based on the ESP-WROOM-32E module with a Type-C connector and an expansion board. |
+| Force sensors (×3) | [FSR with LEGO-compatible holes and 3P cable](https://item.taobao.com/item.htm?id=593296623057) | 3-pin interface; LEGO-compatible mounting holes. |
+| Pressure pad (optional) | [M1616L 16×16 array thin-film pressure sensor](https://item.taobao.com/item.htm?id=904607310427) | 256 sensing points; comes with a separate acquisition module. |
 
 ### FSR Wiring
 
@@ -73,7 +72,7 @@ The expansion board exposes a dedicated **1.25 mm 4-pin connector** that breaks 
 |---|---|---|
 | FSR 1 | GPIO 32 | From the 2.54 mm header on the main board. |
 | FSR 2 | GPIO 33 | From the 2.54 mm header on the main board. |
-| FSR 3 | GPIO 35 | Prefer the **1.25 mm 4-pin “扩展输入” connector** on the expansion board. **Use an external 10 kΩ pull-down resistor.** |
+| FSR 3 | GPIO 35 | Prefer the **1.25 mm 4-pin "expansion input" connector** on the expansion board. **Use an external 10 kΩ pull-down resistor.** |
 
 > Connect the other end of each FSR to **3.3V**. The ESP32 ADC input range **must not exceed 3.3V**. Because FSR resistance decreases under pressure, the ADC reading **drops** when the sensor is pressed. This is why `unpressedThreshold` is set high (4000) and `pressedThreshold` lower (3000) in the firmware.
 

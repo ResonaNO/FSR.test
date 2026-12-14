@@ -9,6 +9,7 @@
 
 ## Table of Contents
 
+- [System Concept](#system-concept)
 - [Why This Project](#why-this-project)
 - [Features](#features)
 - [Hardware](#hardware)
@@ -20,6 +21,15 @@
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
+
+
+## System Concept
+
+Three pressure zones—**Seat**, **Lumbar**, and **Neck**—are monitored to distinguish sitting postures and provide feedback on ergonomic support.
+
+![Pressure-Sensing Ergonomic Chair — three pressure zones reveal how you sit](cbdecbd47bdfba5611391c246a006a83.png)
+
+*Three pressure zones (Seat, Lumbar, Neck) reveal sitting posture: leaning forward, partial support, and full support.*
 
 
 ## Why This Project
@@ -179,6 +189,7 @@ The `*_once.py` scripts are specifically intended for **sensor validity checks**
 
 ```
 FSR.test/
+├── cbdecbd47bdfba5611391c246a006a83.png   # System concept diagram: three pressure zones
 ├── src/
 │   └── main.cpp              # ESP32 firmware: multi-channel FSR acquisition + dual thresholds + timed audio trigger
 ├── include/                  # PlatformIO header directory (currently empty, reserved)
@@ -229,6 +240,10 @@ Use the `*_once.py` scripts first when validating a new sensor, pad, wiring setu
 
 Issues and pull requests are welcome. If you change the firmware acquisition logic, please mention the ESP32 board model and FSR model used for testing in the PR description. If you change Python detection thresholds, please include a set of measured data or before/after output comparisons so the change can be evaluated more easily.
 
+
+## License
+
+This repository does not include an explicit LICENSE file. If you plan to distribute it publicly or use it commercially, consider adding an **MIT** or **Apache-2.0** license.
 
 ## License
 
